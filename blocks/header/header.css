@@ -389,6 +389,35 @@ header nav .nav-tools .nav-cart-status {
   border: 0;
 }
 
+header nav .nav-tools button.nav-darktheme-button {
+  background-image: url('../../icons/dark-theme.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 24px 24px;
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+header nav .nav-tools button.nav-darktheme-button[aria-pressed='true'] {
+  transform: rotate(180deg);
+}
+
+:root[data-theme='dark'] header nav .nav-tools button.nav-darktheme-button {
+  filter: invert(1);
+}
+
+:root[data-theme='dark'] header nav .nav-tools button.nav-cart-button,
+:root[data-theme='dark'] header nav .nav-tools button.nav-wishlist-button,
+:root[data-theme='dark'] header nav .nav-tools button.nav-search-button {
+  filter: invert(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header nav .nav-tools button.nav-darktheme-button {
+    transition: none;
+  }
+}
+
 header nav .nav-tools button.nav-wishlist-button {
   background-image: url('../../icons/heart.svg');
   background-repeat: no-repeat;
@@ -520,7 +549,7 @@ header .nav-search-input .search_autocomplete .popover-container {
 }
 
 #auth-combine-wrapper {
-  background-color: white;
+  background-color: var(--background-color);
   border-radius: var(--shape-border-radius-2);
   width: 100%;
   max-width: 800px;
@@ -592,7 +621,7 @@ header .nav-search-input .search_autocomplete .popover-container {
 
 .dropdown-wrapper.nav-tools-wrapper .nav-auth-menu-panel .authenticated-user-menu li>a:hover,
 .dropdown-wrapper.nav-tools-wrapper .nav-auth-menu-panel .authenticated-user-menu li>.logoutButton:hover {
-  background-color: lightgray;
+  background-color: var(--color-neutral-200);
 }
 
 .dropdown-wrapper.nav-tools-wrapper .nav-auth-menu-panel .authenticated-user-menu li button {
@@ -613,7 +642,7 @@ header .nav-search-input .search_autocomplete .popover-container {
 }
 
 .dropdown-wrapper.nav-tools-wrapper .nav-auth-menu-panel .authenticated-user-menu li button:hover {
-  background-color: lightgray !important;
+  background-color: var(--color-neutral-200) !important;
   border-radius: 0 !important;
 }
 

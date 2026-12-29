@@ -22,6 +22,9 @@ import {
   decorateSections,
   IS_DA,
 } from './commerce.js';
+import { initializeTheme } from './theme.js';
+
+initializeTheme();
 
 /*
  * Trusted Types default policy.
