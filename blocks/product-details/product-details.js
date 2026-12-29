@@ -4,6 +4,8 @@ import {
   Button,
   provider as UI,
 } from '@dropins/tools/components.js';
+
+import { createImageMagnifier } from './imagemagnifier.js';
 import { h } from '@dropins/tools/preact.js';
 import { events } from '@dropins/tools/event-bus.js';
 import { tryRenderAemAssetsImage } from '@dropins/tools/lib/aem/assets.js';
@@ -139,6 +141,7 @@ export default async function decorate(block) {
       if (ctx.mediaType === 'image') {
         tryRenderAemAssetsImage(ctx, {
           ...imageSlotConfig(ctx),
+          wrapper: createImageMagnifier(),
         });
       }
     },

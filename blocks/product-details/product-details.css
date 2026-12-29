@@ -45,7 +45,6 @@
   max-height: unset;;
 }
 
-
 .product-details__configuration {
   grid-column: 1 / span 4;
   display: grid;
@@ -127,3 +126,26 @@
   overflow: hidden;
   white-space: nowrap;
 }
+
+.product-details__image-magnifier {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+
+.product-details__image-magnifier img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (any-hover: hover) and (any-pointer: fine) {
+  .product-details__image-magnifier {
+    cursor: zoom-in;
+  }
+
+  .product-details__image-magnifier--active img {
+    transform: scale(2);
+  }
+}
+
