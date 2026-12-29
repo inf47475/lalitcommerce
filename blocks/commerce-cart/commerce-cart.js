@@ -58,6 +58,8 @@ export default async function decorate(block) {
   const placeholders = await fetchPlaceholders();
 
   const _cart = Cart.getCartDataFromCache();
+  let cartSubtotal = _cart?.subtotal?.includingTax?.value;
+  let cartIsEmpty = isCartEmpty(_cart);
 
   // Modal state
   let currentModal = null;
@@ -89,6 +91,13 @@ export default async function decorate(block) {
 
   block.innerHTML = '';
   block.appendChild(fragment);
+
+  events.on('cart/data', (cartData) => {
+    cartSubtotal = cartData?.subtotal?.includingTax?.value;
+    cartIsEmpty = isCartEmpty(cartData);
+    const message = $list.querySelector('.free-shipping-message');
+    if (message) message.hidden = cartIsEmpty || !(cartSubtotal < 50);
+  }, { eager: true });
 
   // Wishlist variables
   const routeToWishlist = rootLink('/wishlist');
@@ -177,7 +186,7 @@ export default async function decorate(block) {
   await Promise.all([
     // Cart List
     provider.render(CartSummaryList, {
-      hideHeading: hideHeading === 'true',
+      //hideHeading: hideHeading === 'true',
       routeProduct: createProductLink,
       routeEmptyCartCTA: startShoppingURL ? () => rootLink(startShoppingURL) : undefined,
       maxItems: parseInt(maxItems, 10) || undefined,
@@ -188,11 +197,11 @@ export default async function decorate(block) {
       enableRemoveItem: enableRemoveItem === 'true',
       undo: undo === 'true',
       slots: {
+        Heading: (ctx) => freeShippingHeading(ctx, cartSubtotal, cartIsEmpty),
         Thumbnail: (ctx) => {
           const { item, defaultImageProps } = ctx;
           const anchorWrapper = document.createElement('a');
           anchorWrapper.href = createProductLink(item);
-
           tryRenderAemAssetsImage(ctx, {
             alias: item.sku,
             imageProps: defaultImageProps,
@@ -350,4 +359,18 @@ function swatchImageSlot(ctx) {
       height: defaultImageProps.height,
     },
   });
+}
+
+function freeShippingHeading(ctx, subtotal, isEmpty) {
+  const wrapper = document.createElement('div');
+
+  wrapper.className = 'free-shipping-wrapper';
+  
+  const message = document.createElement('p');
+  message.className = 'free-shipping-message';
+  message.textContent = '🚚 Free shipping on orders over $50';
+  message.hidden = isEmpty || !(subtotal < 50);
+  wrapper.appendChild(message);
+
+  ctx.appendChild(wrapper);
 }
