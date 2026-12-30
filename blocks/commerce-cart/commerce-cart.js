@@ -39,6 +39,11 @@ import {
   getProductLink,
   renderCartItemPromotions,
 } from '../../scripts/commerce.js';
+import {
+  isCartEmpty,
+  renderFreeShippingMessage,
+  updateFreeShippingVisibility,
+} from '../../scripts/free-shipping.js';
 
 export default async function decorate(block) {
   // Configuration
@@ -96,7 +101,7 @@ export default async function decorate(block) {
     cartSubtotal = cartData?.subtotal?.includingTax?.value;
     cartIsEmpty = isCartEmpty(cartData);
     const message = $list.querySelector('.free-shipping-message');
-    if (message) message.hidden = cartIsEmpty || !(cartSubtotal < 50);
+    updateFreeShippingVisibility(message, cartSubtotal, cartIsEmpty);
   }, { eager: true });
 
   // Wishlist variables
@@ -197,7 +202,7 @@ export default async function decorate(block) {
       enableRemoveItem: enableRemoveItem === 'true',
       undo: undo === 'true',
       slots: {
-        Heading: (ctx) => freeShippingHeading(ctx, cartSubtotal, cartIsEmpty),
+        Heading: (ctx) => renderFreeShippingMessage(ctx, cartSubtotal, cartIsEmpty),
         Thumbnail: (ctx) => {
           const { item, defaultImageProps } = ctx;
           const anchorWrapper = document.createElement('a');
@@ -343,10 +348,6 @@ export default async function decorate(block) {
   return Promise.resolve();
 }
 
-function isCartEmpty(cart) {
-  return cart ? cart.totalQuantity < 1 : true;
-}
-
 function swatchImageSlot(ctx) {
   const { imageSwatchContext, defaultImageProps } = ctx;
   tryRenderAemAssetsImage(ctx, {
@@ -359,18 +360,4 @@ function swatchImageSlot(ctx) {
       height: defaultImageProps.height,
     },
   });
-}
-
-function freeShippingHeading(ctx, subtotal, isEmpty) {
-  const wrapper = document.createElement('div');
-
-  wrapper.className = 'free-shipping-wrapper';
-  
-  const message = document.createElement('p');
-  message.className = 'free-shipping-message';
-  message.textContent = '🚚 Free shipping on orders over $50';
-  message.hidden = isEmpty || !(subtotal < 50);
-  wrapper.appendChild(message);
-
-  ctx.appendChild(wrapper);
 }

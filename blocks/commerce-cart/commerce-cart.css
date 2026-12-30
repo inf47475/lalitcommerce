@@ -1,3 +1,9 @@
+@import url('/styles/free-shipping.css');
+
+.commerce-cart .free-shipping-wrapper {
+  margin: 0px 0 -8px;
+}
+
 .commerce-cart {
   padding: var(--spacing-large) 0;
   position: relative;
@@ -93,120 +99,5 @@
   .cart__right-column {
     flex: 1;
     flex-basis: auto;
-  }
-}
-
-/* Shipping Banner */
-
-.free-shipping-wrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin: 20px 0;
-}
-
-.free-shipping-message {
-  position: relative;
-  overflow: hidden;
-
-  background: linear-gradient(
-    120deg,
-    #111827 0%,
-    #243b55 55%,
-    #334e68 100%
-  );
-
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 14px;
-
-  padding: 22px 28px;
-
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  line-height: 1.5;
-
-  box-shadow:
-    0 8px 24px rgba(15, 23, 42, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
-
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.free-shipping-message::before {
-  content: "";
-  position: absolute;
-  width: 180px;
-  height: 180px;
-  right: -55px;
-  top: -85px;
-
-  background: radial-gradient(
-    circle,
-    rgba(255, 196, 87, 0.3),
-    transparent 70%
-  );
-
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.free-shipping-message::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -120%;
-  width: 60%;
-  height: 100%;
-
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.12),
-    transparent
-  );
-
-  transform: skewX(-20deg);
-  animation: shippingShine 7s ease-in-out infinite;
-  pointer-events: none;
-}
-
-@keyframes shippingShine {
-  0%, 65% {
-    left: -120%;
-  }
-
-  100% {
-    left: 150%;
-  }
-}
-
-.free-shipping-message:hover {
-  transform: translateY(-3px);
-
-  box-shadow:
-    0 12px 32px rgba(15, 23, 42, 0.25);
-}
-
-@media (max-width: 768px) {
-  .free-shipping-wrapper h2 {
-    font-size: 22px;
-  }
-
-  .free-shipping-message {
-    font-size: 14px;
-    padding: 18px 20px;
-    border-radius: 10px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .free-shipping-message,
-  .free-shipping-message::after {
-    animation: none;
-    transition: none;
   }
 }

@@ -1,3 +1,9 @@
+@import url('/styles/free-shipping.css');
+
+.commerce-mini-cart .free-shipping-wrapper {
+    margin-top: 12px;
+}
+
 .commerce-mini-cart__update-message {
     display: none;
     font: var(--type-body-2-default-font);

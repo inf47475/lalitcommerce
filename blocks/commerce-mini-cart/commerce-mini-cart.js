@@ -23,6 +23,11 @@ import {
   getProductLink,
   renderCartItemPromotions,
 } from '../../scripts/commerce.js';
+import {
+  isCartEmpty,
+  renderFreeShippingMessage,
+  updateFreeShippingVisibility,
+} from '../../scripts/free-shipping.js';
 
 export default async function decorate(block) {
   const {
@@ -40,6 +45,16 @@ export default async function decorate(block) {
     ADDED: placeholders?.Global?.MiniCartAddedMessage,
     UPDATED: placeholders?.Global?.MiniCartUpdatedMessage,
   };
+
+  let cartSubtotal;
+  let cartIsEmpty = true;
+
+  events.on('cart/data', (cartData) => {
+    cartSubtotal = cartData?.subtotal?.includingTax?.value;
+    cartIsEmpty = isCartEmpty(cartData);
+    const message = block.querySelector('.free-shipping-message');
+    updateFreeShippingVisibility(message, cartSubtotal, cartIsEmpty);
+  }, { eager: true });
 
   // Modal state
   let currentModal = null;
@@ -176,6 +191,7 @@ export default async function decorate(block) {
     undo: undo === 'true',
 
     slots: {
+      Heading: (ctx) => renderFreeShippingMessage(ctx, cartSubtotal, cartIsEmpty),
       Thumbnail: (ctx) => {
         const { item, defaultImageProps } = ctx;
         const anchorWrapper = document.createElement('a');
